@@ -4,6 +4,8 @@
 XStatus Status;  // Variable de estado
 XGpio SevenSeg; // Se define el puntero al dispositivo GPIO de los catodos del display 7-segmentos
 XGpio Anodos; // Se define el puntero al dispositivo GPIO de los anodos del display 7-segmentos
+XGpio Switches;
+XGpio Leds;
 
 int main(void) {
 
@@ -13,10 +15,10 @@ int main(void) {
 	int i, j;
 	int dataA, dataB, dataC, dataD;
 	int dataE, dataF, dataG, dataH;
+	int switchValue;
 
 	//                              0   1   2   3   4   5   6   7   8   9   A   b   C   d   E   F
-	unsigned int dec27seg[17] = { 192, 249, 164, 176, 153, 146, 130, 248, 128,
-			152, 136, 131, 198, 161, 134, 142, 255 };
+	unsigned int dec27seg[17] = { 192, 249, 164, 176, 153, 146, 130, 248, 128,	152, 136, 131, 198, 161, 134, 142, 255 };
 
 	// Este es el mensaje que se muestra en los displays 7-segmentos
 	//                          H   O   L   A       E   S   t   O       E   S   t   A       E   n       L   A       F   P   G   A
@@ -24,6 +26,8 @@ int main(void) {
 			{ 137, 163, 199, 136, 255, 134, 146, 135, 163, 255, 134, 146, 135,
 					136, 255, 134, 171, 255, 199, 136, 255, 142, 140, 130, 136,
 					255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 };
+
+	unsigned int anyo2026[8] = { 255, 255, 255, 255, 164, 192, 164, 146 };
 
 	xil_printf("***** Iniciando el programa\n\r");
 
@@ -41,27 +45,22 @@ int main(void) {
 				"GPIO ERROR: error de inicializacion de los anodos del display 7-segmentos\n\r");
 	XGpio_SetDataDirection(&Anodos, 1, 0x00000000);
 
+	XGpio_Initialize(&Switches, XPAR_SWITCHES_DEVICE_ID);
+	XGpio_Initialize(&Leds, XPAR_LEDS_DEVICE_ID);
+
+	XGpio_SetDataDirection(&Switches, 1, 0xFFFFFFFF);
+	XGpio_SetDataDirection(&Leds, 1, 0x00000000);
+
 	xil_printf("***** Paso 2: Cuerpo del programa (aplicacion de usuario)\n\r");
 
 	while (1) {
 
-		dataH = 254; // 1111 1110
-		dataG = 253; // 1111 1101
-		dataF = 251; // 1111 1011
-		dataE = 247; // 1111 0111
-		dataD = 239; // 1110 1111
-		dataC = 223; // 1101 1111
-		dataB = 191; // 1011 1111
-		dataA = 127; // 0111 1111
+		switchValue = XGpio_DiscreteWrite(&Switches, 1, 0x0);
 
-		A = data[contador];
-		B = data[contador + 1];
-		C = data[contador + 2];
-		D = data[contador + 3];
-		E = data[contador + 4];
-		F = data[contador + 5];
-		G = data[contador + 6];
-		H = data[contador + 7];
+		if (switchValue) {
+			A = anyo2026[0]; B = anyo2026[1]; C = anyo2026[2]; D = anyo2026[3];
+			E = anyo2026[4]; F = anyo2026[5]; G = anyo2026[6]; H = anyo2026[7];
+		}
 
 		if (contador < 26)
 			contador++;

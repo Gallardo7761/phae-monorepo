@@ -4,3 +4,21 @@
 12:58:11 INFO  : Successfully done setting XSCT server connection channel  
 12:58:11 INFO  : Successfully done setting SDK workspace  
 12:58:11 INFO  : Processing command line option -hwspec /home/jomaa/git/phae-monorepo/LAB3/LAB3.sdk/design_1_wrapper.hdf.
+14:12:44 INFO  : SDK has detected change in the last modified timestamps for source hardware specification file Source:1775563893000,  Project:1775559000000
+14:12:44 INFO  : Project design_1_wrapper_hw_platform_0's source hardware specification located at /home/jomaa/git/phae-monorepo/LAB3/LAB3.sdk/design_1_wrapper.hdf is now different from the local copy.
+		 The local copy will be replaced with the source specification and your workspace will be updated.
+14:12:46 INFO  : Copied contents of /home/jomaa/git/phae-monorepo/LAB3/LAB3.sdk/design_1_wrapper.hdf into /design_1_wrapper_hw_platform_0/system.hdf.
+14:12:46 INFO  : Synchronizing projects in the workspace with the hardware platform specification changes.
+14:12:47 INFO  : 
+14:12:48 INFO  : Updating hardware inferred compiler options for UserApp.
+14:12:48 INFO  : Clearing existing target manager status.
+14:12:49 INFO  : Closing and re-opening the MSS file of ther project UserApp_bsp
+14:12:49 INFO  : Workspace synchronized with the new hardware specification file. Cleaning dependent projects...
+14:12:50 WARN  : Linker script will not be updated automatically. Users need to update it manually.
+20:55:56 INFO  : Registering command handlers for SDK TCF services
+20:55:56 INFO  : Launching XSCT server: xsct -n -interactive /home/jomaa/git/phae-monorepo/LAB3/LAB3.sdk/temp_xsdb_launch_script.tcl
+20:55:57 INFO  : XSCT server has started successfully.
+20:55:57 INFO  : Successfully done setting XSCT server connection channel  
+20:55:57 INFO  : Successfully done setting SDK workspace  
+20:55:57 INFO  : Processing command line option -hwspec /home/jomaa/git/phae-monorepo/LAB3/LAB3.sdk/design_1_wrapper.hdf.
+20:55:57 INFO  : Checking for hwspec changes in the project design_1_wrapper_hw_platform_0.

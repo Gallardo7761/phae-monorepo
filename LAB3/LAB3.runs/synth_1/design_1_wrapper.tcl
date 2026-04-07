@@ -49,6 +49,12 @@ set_property used_in_implementation false [get_files -all /home/jomaa/git/phae-m
 set_property used_in_implementation false [get_files -all /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0.xdc]
 set_property used_in_implementation false [get_files -all /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_xbar_0/design_1_xbar_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_0_1/design_1_axi_gpio_0_1_board.xdc]
+set_property used_in_implementation false [get_files -all /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_0_1/design_1_axi_gpio_0_1_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_0_1/design_1_axi_gpio_0_1.xdc]
+set_property used_in_implementation false [get_files -all /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_1_1/design_1_axi_gpio_1_1_board.xdc]
+set_property used_in_implementation false [get_files -all /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_1_1/design_1_axi_gpio_1_1_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_1_1/design_1_axi_gpio_1_1.xdc]
 set_property used_in_implementation false [get_files -all /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/design_1_ooc.xdc]
 set_property is_locked true [get_files /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/design_1.bd]
 

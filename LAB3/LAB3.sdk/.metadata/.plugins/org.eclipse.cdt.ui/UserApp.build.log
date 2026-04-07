@@ -1,6 +1,26 @@
-13:02:22 **** Auto Build of configuration Debug for project UserApp ****
+21:11:14 **** Auto Build of configuration Debug for project UserApp ****
 make all 
-make: No se hace nada para 'all'.
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+../src/main.c: In function 'main':
+../src/main.c:48:30: error: 'XPAR_SWITCHES_DEVICE_ID' undeclared (first use in this function)
+  XGpio_Initialize(&Switches, XPAR_SWITCHES_DEVICE_ID);
+                              ^
+../src/main.c:48:30: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:49:26: error: 'XPAR_LEDS_DEVICE_ID' undeclared (first use in this function)
+  XGpio_Initialize(&Leds, XPAR_LEDS_DEVICE_ID);
+                          ^
+../src/main.c:58:15: error: void value not ignored as it ought to be
+   switchValue = XGpio_DiscreteWrite(&Switches, 1, 0x0);
+               ^
+../src/main.c:25:15: warning: unused variable 'data' [-Wunused-variable]
+  unsigned int data[37] =
+               ^
+../src/main.c:21:15: warning: unused variable 'dec27seg' [-Wunused-variable]
+  unsigned int dec27seg[17] = { 192, 249, 164, 176, 153, 146, 130, 248, 128, 152, 136, 131, 198, 161, 134, 142, 255 };
+               ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
 
-13:02:22 Build Finished (took 216ms)
+21:11:14 Build Finished (took 213ms)
 

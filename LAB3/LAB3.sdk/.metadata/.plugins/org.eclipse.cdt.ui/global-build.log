@@ -181,3 +181,253 @@ Finished building: UserApp.elf.size
 13:02:22 **** Auto Build of configuration Debug for project UserApp ****
 make all 
 make: No se hace nada para 'all'.
+14:12:49 **** Clean-only build of project UserApp_bsp ****
+make -k clean 
+rm -f microblaze_0/lib/libxil.a
+14:12:50 **** Clean-only build of configuration Debug for project UserApp ****
+make clean 
+rm -rf ./src/main.o ./src/main.d UserApp.elf.size  UserApp.elf
+ 
+14:12:50 **** Build of project UserApp_bsp ****
+make -k all 
+Running Make include in microblaze_0/libsrc/bram_v4_1/src
+make -C microblaze_0/libsrc/bram_v4_1/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/cpu_v2_5/src
+make -C microblaze_0/libsrc/cpu_v2_5/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/gpio_v4_3/src
+make -C microblaze_0/libsrc/gpio_v4_3/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/standalone_v6_1/src
+make -C microblaze_0/libsrc/standalone_v6_1/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/uartlite_v3_2/src
+make -C microblaze_0/libsrc/uartlite_v3_2/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make libs in microblaze_0/libsrc/bram_v4_1/src
+make -C microblaze_0/libsrc/bram_v4_1/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling bram
+mb-ar: creating ../../../lib/libxil.a
+Running Make libs in microblaze_0/libsrc/cpu_v2_5/src
+make -C microblaze_0/libsrc/cpu_v2_5/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling cpu
+Running Make libs in microblaze_0/libsrc/gpio_v4_3/src
+make -C microblaze_0/libsrc/gpio_v4_3/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling gpio
+Running Make libs in microblaze_0/libsrc/standalone_v6_1/src
+make -C microblaze_0/libsrc/standalone_v6_1/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling standalone
+Running Make libs in microblaze_0/libsrc/uartlite_v3_2/src
+make -C microblaze_0/libsrc/uartlite_v3_2/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling uartlite
+Finished building libraries
+14:12:51 **** Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+../src/main.c: In function 'main':
+../src/main.c:18:15: warning: unused variable 'dec27seg' [-Wunused-variable]
+  unsigned int dec27seg[17] = { 192, 249, 164, 176, 153, 146, 130, 248, 128,
+               ^
+Finished building: ../src/main.c
+ 
+Building target: UserApp.elf
+Invoking: MicroBlaze gcc linker
+mb-gcc -Wl,-T -Wl,../src/lscript.ld -L../../UserApp_bsp/microblaze_0/lib -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -o "UserApp.elf" ./src/main.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+Finished building target: UserApp.elf
+ 
+Invoking: MicroBlaze Print Size
+mb-size UserApp.elf  |tee "UserApp.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+   9212	    360	   3156	  12728	   31b8	UserApp.elf
+Finished building: UserApp.elf.size
+ 
+21:06:57 **** Build of project UserApp_bsp ****
+make -k all 
+Running Make include in microblaze_0/libsrc/bram_v4_1/src
+make -C microblaze_0/libsrc/bram_v4_1/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/cpu_v2_5/src
+make -C microblaze_0/libsrc/cpu_v2_5/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/gpio_v4_3/src
+make -C microblaze_0/libsrc/gpio_v4_3/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/standalone_v6_1/src
+make -C microblaze_0/libsrc/standalone_v6_1/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/uartlite_v3_2/src
+make -C microblaze_0/libsrc/uartlite_v3_2/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make libs in microblaze_0/libsrc/bram_v4_1/src
+make -C microblaze_0/libsrc/bram_v4_1/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling bram
+Running Make libs in microblaze_0/libsrc/cpu_v2_5/src
+make -C microblaze_0/libsrc/cpu_v2_5/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling cpu
+Running Make libs in microblaze_0/libsrc/gpio_v4_3/src
+make -C microblaze_0/libsrc/gpio_v4_3/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling gpio
+Running Make libs in microblaze_0/libsrc/standalone_v6_1/src
+make -C microblaze_0/libsrc/standalone_v6_1/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling standalone
+Running Make libs in microblaze_0/libsrc/uartlite_v3_2/src
+make -C microblaze_0/libsrc/uartlite_v3_2/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling uartlite
+Finished building libraries
+21:06:58 **** Clean-only build of configuration Debug for project UserApp ****
+make clean 
+rm -rf ./src/main.o ./src/main.d UserApp.elf.size  UserApp.elf
+ 
+21:06:58 **** Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+../src/main.c: In function 'main':
+../src/main.c:48:20: error: 'Sw_inst' undeclared (first use in this function)
+  XGpio_Initialize(&Sw_inst, XPAR_SWITCHES_DEVICE_ID);
+                    ^
+../src/main.c:48:20: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:48:29: error: 'XPAR_SWITCHES_DEVICE_ID' undeclared (first use in this function)
+  XGpio_Initialize(&Sw_inst, XPAR_SWITCHES_DEVICE_ID);
+                             ^
+../src/main.c:49:20: error: 'Led_inst' undeclared (first use in this function)
+  XGpio_Initialize(&Led_inst, XPAR_LEDS_DEVICE_ID);
+                    ^
+../src/main.c:49:30: error: 'XPAR_LEDS_DEVICE_ID' undeclared (first use in this function)
+  XGpio_Initialize(&Led_inst, XPAR_LEDS_DEVICE_ID);
+                              ^
+../src/main.c:30:15: warning: unused variable 'anyo2026' [-Wunused-variable]
+  unsigned int anyo2026[8] = { 255, 255, 255, 255, 164, 192, 164, 146 };
+               ^
+../src/main.c:21:15: warning: unused variable 'dec27seg' [-Wunused-variable]
+  unsigned int dec27seg[17] = { 192, 249, 164, 176, 153, 146, 130, 248, 128, 152, 136, 131, 198, 161, 134, 142, 255 };
+               ^
+../src/main.c:18:6: warning: unused variable 'switchValue' [-Wunused-variable]
+  int switchValue;
+      ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
+21:07:14 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+../src/main.c: In function 'main':
+../src/main.c:48:30: error: 'XPAR_SWITCHES_DEVICE_ID' undeclared (first use in this function)
+  XGpio_Initialize(&Switches, XPAR_SWITCHES_DEVICE_ID);
+                              ^
+../src/main.c:48:30: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:49:26: error: 'XPAR_LEDS_DEVICE_ID' undeclared (first use in this function)
+  XGpio_Initialize(&Leds, XPAR_LEDS_DEVICE_ID);
+                          ^
+../src/main.c:51:26: error: 'Sw_inst' undeclared (first use in this function)
+  XGpio_SetDataDirection(&Sw_inst, 1, 0xFFFFFFFF);
+                          ^
+../src/main.c:52:26: error: 'Led_inst' undeclared (first use in this function)
+  XGpio_SetDataDirection(&Led_inst, 1, 0x00000000);
+                          ^
+../src/main.c:30:15: warning: unused variable 'anyo2026' [-Wunused-variable]
+  unsigned int anyo2026[8] = { 255, 255, 255, 255, 164, 192, 164, 146 };
+               ^
+../src/main.c:21:15: warning: unused variable 'dec27seg' [-Wunused-variable]
+  unsigned int dec27seg[17] = { 192, 249, 164, 176, 153, 146, 130, 248, 128, 152, 136, 131, 198, 161, 134, 142, 255 };
+               ^
+../src/main.c:18:6: warning: unused variable 'switchValue' [-Wunused-variable]
+  int switchValue;
+      ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
+21:07:19 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+../src/main.c: In function 'main':
+../src/main.c:48:30: error: 'XPAR_SWITCHES_DEVICE_ID' undeclared (first use in this function)
+  XGpio_Initialize(&Switches, XPAR_SWITCHES_DEVICE_ID);
+                              ^
+../src/main.c:48:30: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:49:26: error: 'XPAR_LEDS_DEVICE_ID' undeclared (first use in this function)
+  XGpio_Initialize(&Leds, XPAR_LEDS_DEVICE_ID);
+                          ^
+../src/main.c:30:15: warning: unused variable 'anyo2026' [-Wunused-variable]
+  unsigned int anyo2026[8] = { 255, 255, 255, 255, 164, 192, 164, 146 };
+               ^
+../src/main.c:21:15: warning: unused variable 'dec27seg' [-Wunused-variable]
+  unsigned int dec27seg[17] = { 192, 249, 164, 176, 153, 146, 130, 248, 128, 152, 136, 131, 198, 161, 134, 142, 255 };
+               ^
+../src/main.c:18:6: warning: unused variable 'switchValue' [-Wunused-variable]
+  int switchValue;
+      ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
+21:07:55 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+../src/main.c: In function 'main':
+../src/main.c:48:30: error: 'XPAR_SWITCHES_DEVICE_ID' undeclared (first use in this function)
+  XGpio_Initialize(&Switches, XPAR_SWITCHES_DEVICE_ID);
+                              ^
+../src/main.c:48:30: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:49:26: error: 'XPAR_LEDS_DEVICE_ID' undeclared (first use in this function)
+  XGpio_Initialize(&Leds, XPAR_LEDS_DEVICE_ID);
+                          ^
+../src/main.c:58:17: error: too few arguments to function 'XGpio_DiscreteWrite'
+   switchValue = XGpio_DiscreteWrite(&Switches, 1);
+                 ^
+In file included from ../src/main.c:2:0:
+../../UserApp_bsp/microblaze_0/include/xgpio.h:178:6: note: declared here
+ void XGpio_DiscreteWrite(XGpio *InstancePtr, unsigned Channel, u32 Mask);
+      ^
+../src/main.c:30:15: warning: unused variable 'anyo2026' [-Wunused-variable]
+  unsigned int anyo2026[8] = { 255, 255, 255, 255, 164, 192, 164, 146 };
+               ^
+../src/main.c:21:15: warning: unused variable 'dec27seg' [-Wunused-variable]
+  unsigned int dec27seg[17] = { 192, 249, 164, 176, 153, 146, 130, 248, 128, 152, 136, 131, 198, 161, 134, 142, 255 };
+               ^
+../src/main.c:18:6: warning: variable 'switchValue' set but not used [-Wunused-but-set-variable]
+  int switchValue;
+      ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
+21:08:18 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+../src/main.c: In function 'main':
+../src/main.c:48:30: error: 'XPAR_SWITCHES_DEVICE_ID' undeclared (first use in this function)
+  XGpio_Initialize(&Switches, XPAR_SWITCHES_DEVICE_ID);
+                              ^
+../src/main.c:48:30: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:49:26: error: 'XPAR_LEDS_DEVICE_ID' undeclared (first use in this function)
+  XGpio_Initialize(&Leds, XPAR_LEDS_DEVICE_ID);
+                          ^
+../src/main.c:58:15: error: void value not ignored as it ought to be
+   switchValue = XGpio_DiscreteWrite(&Switches, 1, 0x0);
+               ^
+../src/main.c:30:15: warning: unused variable 'anyo2026' [-Wunused-variable]
+  unsigned int anyo2026[8] = { 255, 255, 255, 255, 164, 192, 164, 146 };
+               ^
+../src/main.c:21:15: warning: unused variable 'dec27seg' [-Wunused-variable]
+  unsigned int dec27seg[17] = { 192, 249, 164, 176, 153, 146, 130, 248, 128, 152, 136, 131, 198, 161, 134, 142, 255 };
+               ^
+../src/main.c:18:6: warning: variable 'switchValue' set but not used [-Wunused-but-set-variable]
+  int switchValue;
+      ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
+21:11:14 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+../src/main.c: In function 'main':
+../src/main.c:48:30: error: 'XPAR_SWITCHES_DEVICE_ID' undeclared (first use in this function)
+  XGpio_Initialize(&Switches, XPAR_SWITCHES_DEVICE_ID);
+                              ^
+../src/main.c:48:30: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:49:26: error: 'XPAR_LEDS_DEVICE_ID' undeclared (first use in this function)
+  XGpio_Initialize(&Leds, XPAR_LEDS_DEVICE_ID);
+                          ^
+../src/main.c:58:15: error: void value not ignored as it ought to be
+   switchValue = XGpio_DiscreteWrite(&Switches, 1, 0x0);
+               ^
+../src/main.c:25:15: warning: unused variable 'data' [-Wunused-variable]
+  unsigned int data[37] =
+               ^
+../src/main.c:21:15: warning: unused variable 'dec27seg' [-Wunused-variable]
+  unsigned int dec27seg[17] = { 192, 249, 164, 176, 153, 146, 130, 248, 128, 152, 136, 131, 198, 161, 134, 142, 255 };
+               ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1

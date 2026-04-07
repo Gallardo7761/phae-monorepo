@@ -237,6 +237,8 @@ proc create_root_design { parentCell } {
 
 
   # Create interface ports
+  set dip_switches_16bits [ create_bd_intf_port -mode Master -vlnv xilinx.com:interface:gpio_rtl:1.0 dip_switches_16bits ]
+  set led_16bits [ create_bd_intf_port -mode Master -vlnv xilinx.com:interface:gpio_rtl:1.0 led_16bits ]
   set seven_seg_led_an [ create_bd_intf_port -mode Master -vlnv xilinx.com:interface:gpio_rtl:1.0 seven_seg_led_an ]
   set seven_seg_led_disp [ create_bd_intf_port -mode Master -vlnv xilinx.com:interface:gpio_rtl:1.0 seven_seg_led_disp ]
   set usb_uart [ create_bd_intf_port -mode Master -vlnv xilinx.com:interface:uart_rtl:1.0 usb_uart ]
@@ -311,6 +313,13 @@ CONFIG.MMCM_CLKOUT0_DIVIDE_F.VALUE_SRC {DEFAULT} \
 CONFIG.MMCM_COMPENSATION.VALUE_SRC {DEFAULT} \
  ] $clk_wiz_1
 
+  # Create instance: leds_gpio, and set properties
+  set leds_gpio [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_gpio:2.0 leds_gpio ]
+  set_property -dict [ list \
+CONFIG.GPIO_BOARD_INTERFACE {led_16bits} \
+CONFIG.USE_BOARD_FLOW {true} \
+ ] $leds_gpio
+
   # Create instance: mdm_1, and set properties
   set mdm_1 [ create_bd_cell -type ip -vlnv xilinx.com:ip:mdm:3.2 mdm_1 ]
   set_property -dict [ list \
@@ -329,7 +338,7 @@ CONFIG.C_I_LMB {1} \
   # Create instance: microblaze_0_axi_periph, and set properties
   set microblaze_0_axi_periph [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 microblaze_0_axi_periph ]
   set_property -dict [ list \
-CONFIG.NUM_MI {4} \
+CONFIG.NUM_MI {6} \
  ] $microblaze_0_axi_periph
 
   # Create instance: microblaze_0_local_memory
@@ -342,28 +351,39 @@ CONFIG.RESET_BOARD_INTERFACE {reset} \
 CONFIG.USE_BOARD_FLOW {true} \
  ] $rst_clk_wiz_1_100M
 
+  # Create instance: switches_gpio, and set properties
+  set switches_gpio [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_gpio:2.0 switches_gpio ]
+  set_property -dict [ list \
+CONFIG.GPIO_BOARD_INTERFACE {dip_switches_16bits} \
+CONFIG.USE_BOARD_FLOW {true} \
+ ] $switches_gpio
+
   # Create interface connections
   connect_bd_intf_net -intf_net anodes_gpio_GPIO [get_bd_intf_ports seven_seg_led_an] [get_bd_intf_pins anodes_gpio/GPIO]
   connect_bd_intf_net -intf_net axi_uartlite_0_UART [get_bd_intf_ports usb_uart] [get_bd_intf_pins axi_uartlite_0/UART]
   connect_bd_intf_net -intf_net cathodes_gpio_GPIO [get_bd_intf_ports seven_seg_led_disp] [get_bd_intf_pins cathodes_gpio/GPIO]
+  connect_bd_intf_net -intf_net leds_gpio_GPIO [get_bd_intf_ports led_16bits] [get_bd_intf_pins leds_gpio/GPIO]
   connect_bd_intf_net -intf_net microblaze_0_axi_dp [get_bd_intf_pins microblaze_0/M_AXI_DP] [get_bd_intf_pins microblaze_0_axi_periph/S00_AXI]
   connect_bd_intf_net -intf_net microblaze_0_axi_periph_M01_AXI [get_bd_intf_pins anodes_gpio/S_AXI] [get_bd_intf_pins microblaze_0_axi_periph/M01_AXI]
   connect_bd_intf_net -intf_net microblaze_0_axi_periph_M02_AXI [get_bd_intf_pins cathodes_gpio/S_AXI] [get_bd_intf_pins microblaze_0_axi_periph/M02_AXI]
   connect_bd_intf_net -intf_net microblaze_0_axi_periph_M03_AXI [get_bd_intf_pins axi_uartlite_0/S_AXI] [get_bd_intf_pins microblaze_0_axi_periph/M03_AXI]
+  connect_bd_intf_net -intf_net microblaze_0_axi_periph_M04_AXI [get_bd_intf_pins leds_gpio/S_AXI] [get_bd_intf_pins microblaze_0_axi_periph/M04_AXI]
+  connect_bd_intf_net -intf_net microblaze_0_axi_periph_M05_AXI [get_bd_intf_pins microblaze_0_axi_periph/M05_AXI] [get_bd_intf_pins switches_gpio/S_AXI]
   connect_bd_intf_net -intf_net microblaze_0_debug [get_bd_intf_pins mdm_1/MBDEBUG_0] [get_bd_intf_pins microblaze_0/DEBUG]
   connect_bd_intf_net -intf_net microblaze_0_dlmb_1 [get_bd_intf_pins microblaze_0/DLMB] [get_bd_intf_pins microblaze_0_local_memory/DLMB]
   connect_bd_intf_net -intf_net microblaze_0_ilmb_1 [get_bd_intf_pins microblaze_0/ILMB] [get_bd_intf_pins microblaze_0_local_memory/ILMB]
   connect_bd_intf_net -intf_net microblaze_0_mdm_axi [get_bd_intf_pins mdm_1/S_AXI] [get_bd_intf_pins microblaze_0_axi_periph/M00_AXI]
+  connect_bd_intf_net -intf_net switches_gpio_GPIO [get_bd_intf_ports dip_switches_16bits] [get_bd_intf_pins switches_gpio/GPIO]
 
   # Create port connections
   connect_bd_net -net clk_wiz_1_locked [get_bd_pins clk_wiz_1/locked] [get_bd_pins rst_clk_wiz_1_100M/dcm_locked]
   connect_bd_net -net mdm_1_debug_sys_rst [get_bd_pins mdm_1/Debug_SYS_Rst] [get_bd_pins rst_clk_wiz_1_100M/mb_debug_sys_rst]
-  connect_bd_net -net microblaze_0_Clk [get_bd_pins anodes_gpio/s_axi_aclk] [get_bd_pins axi_uartlite_0/s_axi_aclk] [get_bd_pins cathodes_gpio/s_axi_aclk] [get_bd_pins clk_wiz_1/clk_out1] [get_bd_pins mdm_1/S_AXI_ACLK] [get_bd_pins microblaze_0/Clk] [get_bd_pins microblaze_0_axi_periph/ACLK] [get_bd_pins microblaze_0_axi_periph/M00_ACLK] [get_bd_pins microblaze_0_axi_periph/M01_ACLK] [get_bd_pins microblaze_0_axi_periph/M02_ACLK] [get_bd_pins microblaze_0_axi_periph/M03_ACLK] [get_bd_pins microblaze_0_axi_periph/S00_ACLK] [get_bd_pins microblaze_0_local_memory/LMB_Clk] [get_bd_pins rst_clk_wiz_1_100M/slowest_sync_clk]
+  connect_bd_net -net microblaze_0_Clk [get_bd_pins anodes_gpio/s_axi_aclk] [get_bd_pins axi_uartlite_0/s_axi_aclk] [get_bd_pins cathodes_gpio/s_axi_aclk] [get_bd_pins clk_wiz_1/clk_out1] [get_bd_pins leds_gpio/s_axi_aclk] [get_bd_pins mdm_1/S_AXI_ACLK] [get_bd_pins microblaze_0/Clk] [get_bd_pins microblaze_0_axi_periph/ACLK] [get_bd_pins microblaze_0_axi_periph/M00_ACLK] [get_bd_pins microblaze_0_axi_periph/M01_ACLK] [get_bd_pins microblaze_0_axi_periph/M02_ACLK] [get_bd_pins microblaze_0_axi_periph/M03_ACLK] [get_bd_pins microblaze_0_axi_periph/M04_ACLK] [get_bd_pins microblaze_0_axi_periph/M05_ACLK] [get_bd_pins microblaze_0_axi_periph/S00_ACLK] [get_bd_pins microblaze_0_local_memory/LMB_Clk] [get_bd_pins rst_clk_wiz_1_100M/slowest_sync_clk] [get_bd_pins switches_gpio/s_axi_aclk]
   connect_bd_net -net reset_1 [get_bd_ports reset] [get_bd_pins rst_clk_wiz_1_100M/ext_reset_in]
   connect_bd_net -net rst_clk_wiz_1_100M_bus_struct_reset [get_bd_pins microblaze_0_local_memory/SYS_Rst] [get_bd_pins rst_clk_wiz_1_100M/bus_struct_reset]
   connect_bd_net -net rst_clk_wiz_1_100M_interconnect_aresetn [get_bd_pins microblaze_0_axi_periph/ARESETN] [get_bd_pins rst_clk_wiz_1_100M/interconnect_aresetn]
   connect_bd_net -net rst_clk_wiz_1_100M_mb_reset [get_bd_pins microblaze_0/Reset] [get_bd_pins rst_clk_wiz_1_100M/mb_reset]
-  connect_bd_net -net rst_clk_wiz_1_100M_peripheral_aresetn [get_bd_pins anodes_gpio/s_axi_aresetn] [get_bd_pins axi_uartlite_0/s_axi_aresetn] [get_bd_pins cathodes_gpio/s_axi_aresetn] [get_bd_pins mdm_1/S_AXI_ARESETN] [get_bd_pins microblaze_0_axi_periph/M00_ARESETN] [get_bd_pins microblaze_0_axi_periph/M01_ARESETN] [get_bd_pins microblaze_0_axi_periph/M02_ARESETN] [get_bd_pins microblaze_0_axi_periph/M03_ARESETN] [get_bd_pins microblaze_0_axi_periph/S00_ARESETN] [get_bd_pins rst_clk_wiz_1_100M/peripheral_aresetn]
+  connect_bd_net -net rst_clk_wiz_1_100M_peripheral_aresetn [get_bd_pins anodes_gpio/s_axi_aresetn] [get_bd_pins axi_uartlite_0/s_axi_aresetn] [get_bd_pins cathodes_gpio/s_axi_aresetn] [get_bd_pins leds_gpio/s_axi_aresetn] [get_bd_pins mdm_1/S_AXI_ARESETN] [get_bd_pins microblaze_0_axi_periph/M00_ARESETN] [get_bd_pins microblaze_0_axi_periph/M01_ARESETN] [get_bd_pins microblaze_0_axi_periph/M02_ARESETN] [get_bd_pins microblaze_0_axi_periph/M03_ARESETN] [get_bd_pins microblaze_0_axi_periph/M04_ARESETN] [get_bd_pins microblaze_0_axi_periph/M05_ARESETN] [get_bd_pins microblaze_0_axi_periph/S00_ARESETN] [get_bd_pins rst_clk_wiz_1_100M/peripheral_aresetn] [get_bd_pins switches_gpio/s_axi_aresetn]
   connect_bd_net -net sys_clock_1 [get_bd_ports sys_clock] [get_bd_pins clk_wiz_1/clk_in1]
 
   # Create address segments
@@ -372,47 +392,57 @@ CONFIG.USE_BOARD_FLOW {true} \
   create_bd_addr_seg -range 0x00010000 -offset 0x40010000 [get_bd_addr_spaces microblaze_0/Data] [get_bd_addr_segs cathodes_gpio/S_AXI/Reg] SEG_cathodes_gpio_Reg
   create_bd_addr_seg -range 0x00008000 -offset 0x00000000 [get_bd_addr_spaces microblaze_0/Data] [get_bd_addr_segs microblaze_0_local_memory/dlmb_bram_if_cntlr/SLMB/Mem] SEG_dlmb_bram_if_cntlr_Mem
   create_bd_addr_seg -range 0x00008000 -offset 0x00000000 [get_bd_addr_spaces microblaze_0/Instruction] [get_bd_addr_segs microblaze_0_local_memory/ilmb_bram_if_cntlr/SLMB/Mem] SEG_ilmb_bram_if_cntlr_Mem
+  create_bd_addr_seg -range 0x00010000 -offset 0x40020000 [get_bd_addr_spaces microblaze_0/Data] [get_bd_addr_segs leds_gpio/S_AXI/Reg] SEG_leds_gpio_Reg
   create_bd_addr_seg -range 0x00001000 -offset 0x41400000 [get_bd_addr_spaces microblaze_0/Data] [get_bd_addr_segs mdm_1/S_AXI/Reg] SEG_mdm_1_Reg
+  create_bd_addr_seg -range 0x00010000 -offset 0x40030000 [get_bd_addr_spaces microblaze_0/Data] [get_bd_addr_segs switches_gpio/S_AXI/Reg] SEG_switches_gpio_Reg
 
   # Perform GUI Layout
   regenerate_bd_layout -layout_string {
    guistr: "# # String gsaved with Nlview 6.6.5b  2016-09-06 bk=1.3687 VDI=39 GEI=35 GUI=JA:1.6
 #  -string -flagsOSRD
-preplace port seven_seg_led_disp -pg 1 -y 330 -defaultsOSRD
-preplace port sys_clock -pg 1 -y 580 -defaultsOSRD
-preplace port seven_seg_led_an -pg 1 -y 90 -defaultsOSRD
-preplace port usb_uart -pg 1 -y 210 -defaultsOSRD
-preplace port reset -pg 1 -y 510 -defaultsOSRD
-preplace inst microblaze_0_axi_periph -pg 1 -lvl 5 -y 170 -defaultsOSRD
-preplace inst mdm_1 -pg 1 -lvl 3 -y 420 -defaultsOSRD
-preplace inst axi_uartlite_0 -pg 1 -lvl 6 -y 220 -defaultsOSRD
-preplace inst cathodes_gpio -pg 1 -lvl 6 -y 340 -defaultsOSRD
-preplace inst microblaze_0 -pg 1 -lvl 4 -y 430 -defaultsOSRD
-preplace inst rst_clk_wiz_1_100M -pg 1 -lvl 2 -y 530 -defaultsOSRD
-preplace inst clk_wiz_1 -pg 1 -lvl 1 -y 570 -defaultsOSRD
-preplace inst microblaze_0_local_memory -pg 1 -lvl 5 -y 440 -defaultsOSRD
-preplace inst anodes_gpio -pg 1 -lvl 6 -y 100 -defaultsOSRD
+preplace port led_16bits -pg 1 -y 310 -defaultsOSRD
+preplace port seven_seg_led_disp -pg 1 -y 420 -defaultsOSRD
+preplace port dip_switches_16bits -pg 1 -y 190 -defaultsOSRD
+preplace port sys_clock -pg 1 -y 730 -defaultsOSRD
+preplace port seven_seg_led_an -pg 1 -y 60 -defaultsOSRD
+preplace port usb_uart -pg 1 -y 540 -defaultsOSRD
+preplace port reset -pg 1 -y 660 -defaultsOSRD
+preplace inst switches_gpio -pg 1 -lvl 6 -y 190 -defaultsOSRD
+preplace inst microblaze_0_axi_periph -pg 1 -lvl 5 -y 260 -defaultsOSRD
+preplace inst leds_gpio -pg 1 -lvl 6 -y 310 -defaultsOSRD
+preplace inst mdm_1 -pg 1 -lvl 3 -y 570 -defaultsOSRD
+preplace inst axi_uartlite_0 -pg 1 -lvl 6 -y 550 -defaultsOSRD
+preplace inst cathodes_gpio -pg 1 -lvl 6 -y 430 -defaultsOSRD
+preplace inst microblaze_0 -pg 1 -lvl 4 -y 580 -defaultsOSRD
+preplace inst rst_clk_wiz_1_100M -pg 1 -lvl 2 -y 680 -defaultsOSRD
+preplace inst clk_wiz_1 -pg 1 -lvl 1 -y 720 -defaultsOSRD
+preplace inst microblaze_0_local_memory -pg 1 -lvl 5 -y 590 -defaultsOSRD
+preplace inst anodes_gpio -pg 1 -lvl 6 -y 70 -defaultsOSRD
+preplace netloc switches_gpio_GPIO 1 6 1 NJ
 preplace netloc cathodes_gpio_GPIO 1 6 1 NJ
-preplace netloc microblaze_0_mdm_axi 1 2 4 540 350 NJ 350 NJ 350 1600
-preplace netloc microblaze_0_Clk 1 1 5 180 70 530 70 810 70 1290 520 1620
-preplace netloc microblaze_0_axi_periph_M03_AXI 1 5 1 N
+preplace netloc microblaze_0_axi_periph_M04_AXI 1 5 1 N
+preplace netloc microblaze_0_mdm_axi 1 2 4 540 10 NJ 10 NJ 10 1600
+preplace netloc microblaze_0_Clk 1 1 5 180 120 530 120 820 120 1290 30 1630
+preplace netloc microblaze_0_axi_periph_M03_AXI 1 5 1 1600
 preplace netloc anodes_gpio_GPIO 1 6 1 NJ
 preplace netloc microblaze_0_ilmb_1 1 4 1 N
 preplace netloc sys_clock_1 1 0 1 NJ
+preplace netloc microblaze_0_axi_periph_M05_AXI 1 5 1 1610
 preplace netloc microblaze_0_axi_dp 1 4 1 1280
-preplace netloc rst_clk_wiz_1_100M_interconnect_aresetn 1 2 3 NJ 550 NJ 550 1300
-preplace netloc rst_clk_wiz_1_100M_bus_struct_reset 1 2 3 NJ 510 NJ 510 1310
-preplace netloc microblaze_0_axi_periph_M01_AXI 1 5 1 1610
-preplace netloc rst_clk_wiz_1_100M_peripheral_aresetn 1 2 4 540 570 NJ 570 1320 570 1630
-preplace netloc rst_clk_wiz_1_100M_mb_reset 1 2 2 NJ 490 810
-preplace netloc clk_wiz_1_locked 1 1 1 180
+preplace netloc rst_clk_wiz_1_100M_interconnect_aresetn 1 2 3 NJ 700 NJ 700 1300
+preplace netloc rst_clk_wiz_1_100M_bus_struct_reset 1 2 3 NJ 660 NJ 660 1310
+preplace netloc microblaze_0_axi_periph_M01_AXI 1 5 1 1620
+preplace netloc rst_clk_wiz_1_100M_peripheral_aresetn 1 2 4 550 720 NJ 720 1320 720 1650
+preplace netloc rst_clk_wiz_1_100M_mb_reset 1 2 2 530J 650 820
+preplace netloc clk_wiz_1_locked 1 1 1 190
+preplace netloc leds_gpio_GPIO 1 6 1 NJ
 preplace netloc axi_uartlite_0_UART 1 6 1 NJ
-preplace netloc microblaze_0_axi_periph_M02_AXI 1 5 1 1610
+preplace netloc microblaze_0_axi_periph_M02_AXI 1 5 1 1640
 preplace netloc microblaze_0_dlmb_1 1 4 1 N
-preplace netloc microblaze_0_debug 1 3 1 800
-preplace netloc reset_1 1 0 2 NJ 510 NJ
-preplace netloc mdm_1_debug_sys_rst 1 1 3 190 620 NJ 620 800
-levelinfo -pg 1 0 100 360 670 1050 1460 1740 1870 -top 0 -bot 630
+preplace netloc microblaze_0_debug 1 3 1 810
+preplace netloc reset_1 1 0 2 NJ 660 NJ
+preplace netloc mdm_1_debug_sys_rst 1 1 3 190 590 540J 640 810
+levelinfo -pg 1 0 100 360 680 1050 1460 1760 1890 -top 0 -bot 780
 ",
 }
 

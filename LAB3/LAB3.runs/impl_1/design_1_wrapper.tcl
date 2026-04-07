@@ -85,6 +85,10 @@ set rc [catch {
   set_property netlist_only true [get_files /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0.dcp]
   add_files -quiet /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_xbar_0/design_1_xbar_0.dcp
   set_property netlist_only true [get_files /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_xbar_0/design_1_xbar_0.dcp]
+  add_files -quiet /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_0_1/design_1_axi_gpio_0_1.dcp
+  set_property netlist_only true [get_files /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_0_1/design_1_axi_gpio_0_1.dcp]
+  add_files -quiet /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_1_1/design_1_axi_gpio_1_1.dcp
+  set_property netlist_only true [get_files /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_1_1/design_1_axi_gpio_1_1.dcp]
   add_files /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/design_1.bmm
   set_property SCOPED_TO_REF design_1 [get_files -all /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/design_1.bmm]
   add_files /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_microblaze_0_0/data/mb_bootloop_le.elf
@@ -118,6 +122,14 @@ set rc [catch {
   set_property processing_order EARLY [get_files /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_board.xdc]
   read_xdc -ref design_1_axi_uartlite_0_0 -cells U0 /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0.xdc
   set_property processing_order EARLY [get_files /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0.xdc]
+  read_xdc -prop_thru_buffers -ref design_1_axi_gpio_0_1 -cells U0 /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_0_1/design_1_axi_gpio_0_1_board.xdc
+  set_property processing_order EARLY [get_files /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_0_1/design_1_axi_gpio_0_1_board.xdc]
+  read_xdc -ref design_1_axi_gpio_0_1 -cells U0 /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_0_1/design_1_axi_gpio_0_1.xdc
+  set_property processing_order EARLY [get_files /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_0_1/design_1_axi_gpio_0_1.xdc]
+  read_xdc -prop_thru_buffers -ref design_1_axi_gpio_1_1 -cells U0 /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_1_1/design_1_axi_gpio_1_1_board.xdc
+  set_property processing_order EARLY [get_files /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_1_1/design_1_axi_gpio_1_1_board.xdc]
+  read_xdc -ref design_1_axi_gpio_1_1 -cells U0 /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_1_1/design_1_axi_gpio_1_1.xdc
+  set_property processing_order EARLY [get_files /home/jomaa/git/phae-monorepo/LAB3/LAB3.srcs/sources_1/bd/design_1/ip/design_1_axi_gpio_1_1/design_1_axi_gpio_1_1.xdc]
   link_design -top design_1_wrapper -part xc7a35tcpg236-1
   write_hwdef -file design_1_wrapper.hwdef
   close_msg_db -file init_design.pb
