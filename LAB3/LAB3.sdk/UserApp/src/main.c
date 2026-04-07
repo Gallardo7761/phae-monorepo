@@ -67,6 +67,8 @@ int main(void) {
 		else
 			contador = 0;
 
+		XGpio_DiscreteWrite(&Leds, 1, (unsigned int)contador);
+
 		xil_printf("contador = %d\n\r", contador);
 
 		for (i = 0; i < 50; i++) {
