@@ -1,0 +1,9 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  "../../../LAB2.ip_user_files/bd/design_1/ip/design_1_c_addsub_0_0/sim/design_1_c_addsub_0_0.vhd"
+vhdl util_reduced_logic_v2_0  "../../../LAB2.ip_user_files/bd/design_1/ipshared/1320/hdl/util_reduced_logic.vhd"
+vhdl xil_defaultlib  "../../../LAB2.ip_user_files/bd/design_1/ip/design_1_util_reduced_logic_0_0/sim/design_1_util_reduced_logic_0_0.vhd"
+vhdl util_vector_logic_v2_0  "../../../LAB2.ip_user_files/bd/design_1/ipshared/1d19/hdl/util_vector_logic.vhd"
+vhdl xil_defaultlib  "../../../LAB2.ip_user_files/bd/design_1/ip/design_1_util_vector_logic_0_0/sim/design_1_util_vector_logic_0_0.vhd"
+
+# Do not sort compile order
+nosort

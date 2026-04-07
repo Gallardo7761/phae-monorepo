@@ -1,0 +1,10 @@
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jomaa/Projects/PHAE/LAB2/LAB2.ip_user_files/bd/design_1/ip/design_1_c_addsub_0_0/sim/design_1_c_addsub_0_0.vhd" into library xil_defaultlib
+INFO: [VRFC 10-307] analyzing entity design_1_c_addsub_0_0
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jomaa/Projects/PHAE/LAB2/LAB2.ip_user_files/bd/design_1/ipshared/1320/hdl/util_reduced_logic.vhd" into library util_reduced_logic_v2_0
+INFO: [VRFC 10-307] analyzing entity util_reduced_logic
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jomaa/Projects/PHAE/LAB2/LAB2.ip_user_files/bd/design_1/ip/design_1_util_reduced_logic_0_0/sim/design_1_util_reduced_logic_0_0.vhd" into library xil_defaultlib
+INFO: [VRFC 10-307] analyzing entity design_1_util_reduced_logic_0_0
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jomaa/Projects/PHAE/LAB2/LAB2.ip_user_files/bd/design_1/ipshared/1d19/hdl/util_vector_logic.vhd" into library util_vector_logic_v2_0
+INFO: [VRFC 10-307] analyzing entity util_vector_logic
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jomaa/Projects/PHAE/LAB2/LAB2.ip_user_files/bd/design_1/ip/design_1_util_vector_logic_0_0/sim/design_1_util_vector_logic_0_0.vhd" into library xil_defaultlib
+INFO: [VRFC 10-307] analyzing entity design_1_util_vector_logic_0_0

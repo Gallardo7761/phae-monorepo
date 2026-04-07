@@ -1,0 +1,8 @@
+Vivado Simulator 2016.4
+Copyright 1986-1999, 2001-2016 Xilinx, Inc. All Rights Reserved.
+Running: /opt/AMD/Vivado/2016.4/bin/unwrapped/lnx64.o/xelab -wto 080f25b8c6cf4bce9ab145c413c6534a --debug typical --relax --mt 8 -L xbip_utils_v3_0_7 -L c_reg_fd_v12_0_3 -L xbip_dsp48_wrapper_v3_0_4 -L xbip_pipe_v3_0_3 -L xbip_dsp48_addsub_v3_0_3 -L xbip_addsub_v3_0_3 -L c_addsub_v12_0_10 -L xil_defaultlib -L util_reduced_logic_v2_0 -L util_vector_logic_v2_0 -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot Sim_LAB2_behav xil_defaultlib.Sim_LAB2 xil_defaultlib.glbl -log elaborate.log 
+Using 8 slave threads.
+Starting static elaboration
+WARNING: [VRFC 10-426] cannot find port ADD on this module [/home/jomaa/Projects/PHAE/LAB2/LAB2.srcs/sources_1/bd/design_1/hdl/design_1_wrapper.v:36]
+ERROR: [VRFC 10-426] cannot find port ADD on this module [/home/jomaa/Projects/PHAE/LAB2/LAB2.srcs/sources_1/bd/design_1/hdl/design_1_wrapper.v:38]
+ERROR: [XSIM 43-3322] Static elaboration of top level Verilog design unit(s) in library work failed.
