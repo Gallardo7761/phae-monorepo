@@ -1,0 +1,43 @@
+#-----------------------------------------------------------
+# Vivado v2016.4 (64-bit)
+# SW Build 1756540 on Mon Jan 23 19:11:19 MST 2017
+# IP Build 1755317 on Mon Jan 23 20:30:07 MST 2017
+# Start of session at: Tue Apr  7 21:36:55 2026
+# Process ID: 9097
+# Current directory: /home/jomaa/git/phae-monorepo/LAB4/LAB4.runs/design_1_xlconcat_0_1_synth_1
+# Command line: vivado -log design_1_xlconcat_0_1.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_xlconcat_0_1.tcl
+# Log file: /home/jomaa/git/phae-monorepo/LAB4/LAB4.runs/design_1_xlconcat_0_1_synth_1/design_1_xlconcat_0_1.vds
+# Journal file: /home/jomaa/git/phae-monorepo/LAB4/LAB4.runs/design_1_xlconcat_0_1_synth_1/vivado.jou
+#-----------------------------------------------------------
+source design_1_xlconcat_0_1.tcl -notrace
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1019.602 ; gain = 116.512 ; free physical = 18565 ; free virtual = 39242
+INFO: [Synth 8-638] synthesizing module 'design_1_xlconcat_0_1' [/home/jomaa/git/phae-monorepo/LAB4/LAB4.srcs/sources_1/bd/design_1/ip/design_1_xlconcat_0_1/synth/design_1_xlconcat_0_1.v:58]
+INFO: [Synth 8-638] synthesizing module 'xlconcat' [/home/jomaa/git/phae-monorepo/LAB4/LAB4.srcs/sources_1/bd/design_1/ipshared/2e37/xlconcat.v:14]
+INFO: [Synth 8-256] done synthesizing module 'xlconcat' (1#1) [/home/jomaa/git/phae-monorepo/LAB4/LAB4.srcs/sources_1/bd/design_1/ipshared/2e37/xlconcat.v:14]
+INFO: [Synth 8-256] done synthesizing module 'design_1_xlconcat_0_1' (2#1) [/home/jomaa/git/phae-monorepo/LAB4/LAB4.srcs/sources_1/bd/design_1/ip/design_1_xlconcat_0_1/synth/design_1_xlconcat_0_1.v:58]
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 1061.070 ; gain = 157.980 ; free physical = 18433 ; free virtual = 39110
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 1061.070 ; gain = 157.980 ; free physical = 18409 ; free virtual = 39087
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 1289.188 ; gain = 0.000 ; free physical = 18840 ; free virtual = 39531
+Finished Constraint Validation : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1289.188 ; gain = 386.098 ; free physical = 18284 ; free virtual = 38976
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1289.188 ; gain = 386.098 ; free physical = 18284 ; free virtual = 38976
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1289.188 ; gain = 386.098 ; free physical = 18284 ; free virtual = 38976
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1289.188 ; gain = 386.098 ; free physical = 18284 ; free virtual = 38976
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1289.188 ; gain = 386.098 ; free physical = 18272 ; free virtual = 38963
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1291.172 ; gain = 388.082 ; free physical = 17676 ; free virtual = 38368
+Finished Timing Optimization : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1291.172 ; gain = 388.082 ; free physical = 17676 ; free virtual = 38368
+Finished Technology Mapping : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1301.188 ; gain = 398.098 ; free physical = 17671 ; free virtual = 38363
+Finished IO Insertion : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 1301.188 ; gain = 398.098 ; free physical = 17662 ; free virtual = 38354
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 1301.188 ; gain = 398.098 ; free physical = 17662 ; free virtual = 38354
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 1301.188 ; gain = 398.098 ; free physical = 17662 ; free virtual = 38354
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 1301.188 ; gain = 398.098 ; free physical = 17662 ; free virtual = 38354
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 1301.188 ; gain = 398.098 ; free physical = 17662 ; free virtual = 38354
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 1301.188 ; gain = 398.098 ; free physical = 17662 ; free virtual = 38354
+
+Report Cell Usage: 
++-+-----+------+
+| |Cell |Count |
++-+-----+------+
++-+-----+------+
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 1301.188 ; gain = 398.098 ; free physical = 17662 ; free virtual = 38354
+synth_design: Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1309.188 ; gain = 338.609 ; free physical = 17627 ; free virtual = 38319

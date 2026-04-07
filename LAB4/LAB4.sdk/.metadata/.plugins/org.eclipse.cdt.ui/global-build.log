@@ -1,0 +1,484 @@
+21:39:43 **** Build of project UserApp_bsp ****
+make -k all 
+Running Make include in microblaze_0/libsrc/bram_v4_1/src
+make -C microblaze_0/libsrc/bram_v4_1/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/cpu_v2_5/src
+make -C microblaze_0/libsrc/cpu_v2_5/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/gpio_v4_3/src
+make -C microblaze_0/libsrc/gpio_v4_3/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/intc_v3_5/src
+make -C microblaze_0/libsrc/intc_v3_5/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/standalone_v6_1/src
+make -C microblaze_0/libsrc/standalone_v6_1/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/tmrctr_v4_2/src
+make -C microblaze_0/libsrc/tmrctr_v4_2/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/uartlite_v3_2/src
+make -C microblaze_0/libsrc/uartlite_v3_2/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make libs in microblaze_0/libsrc/bram_v4_1/src
+make -C microblaze_0/libsrc/bram_v4_1/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling bram
+mb-ar: creating ../../../lib/libxil.a
+Running Make libs in microblaze_0/libsrc/cpu_v2_5/src
+make -C microblaze_0/libsrc/cpu_v2_5/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling cpu
+Running Make libs in microblaze_0/libsrc/gpio_v4_3/src
+make -C microblaze_0/libsrc/gpio_v4_3/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling gpio
+Running Make libs in microblaze_0/libsrc/intc_v3_5/src
+make -C microblaze_0/libsrc/intc_v3_5/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling intc
+Running Make libs in microblaze_0/libsrc/standalone_v6_1/src
+make -C microblaze_0/libsrc/standalone_v6_1/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling standalone
+Running Make libs in microblaze_0/libsrc/tmrctr_v4_2/src
+make -C microblaze_0/libsrc/tmrctr_v4_2/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling tmrctr
+Running Make libs in microblaze_0/libsrc/uartlite_v3_2/src
+make -C microblaze_0/libsrc/uartlite_v3_2/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling uartlite
+Finished building libraries
+
+**** Build of configuration Debug for project UserApp ****
+
+Nothing to build for project UserApp
+21:39:50 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+Finished building: ../src/main.c
+ 
+Building target: UserApp.elf
+Invoking: MicroBlaze gcc linker
+mb-gcc -Wl,-T -Wl,../src/lscript.ld -L../../UserApp_bsp/microblaze_0/lib -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -o "UserApp.elf" ./src/main.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+/opt/AMD/SDK/2016.4/gnu/microblaze/lin/bin/../lib/gcc/microblaze-xilinx-elf/5.2.0/../../../../microblaze-xilinx-elf/lib/le/crtinit.o: In function `_crtinit':
+(.text+0x78): undefined reference to `main'
+collect2: error: ld returned 1 exit status
+make: *** [makefile:38: UserApp.elf] Error 1
+21:43:22 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:12:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c:17:1: warning: multi-line comment [-Wcomment]
+ // NOTA: los ficheros de cabecera estan en ...\SDK\Workspace\standalone_bsp_0\microblaze_0\include\
+ ^
+../src/main.c: In function 'main':
+../src/main.c:149:43: error: 'XPAR_MICROBLAZE_0_AXI_INTC_DEVICE_ID' undeclared (first use in this function)
+        Status = XIntc_Initialize(&intctrl,XPAR_MICROBLAZE_0_AXI_INTC_DEVICE_ID);
+                                           ^
+../src/main.c:149:43: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:159:25: error: 'XPAR_MICROBLAZE_0_AXI_INTC_AXI_TIMER_0_INTERRUPT_INTR' undeclared (first use in this function)
+                         XPAR_MICROBLAZE_0_AXI_INTC_AXI_TIMER_0_INTERRUPT_INTR,
+                         ^
+../src/main.c:166:25: error: 'XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR' undeclared (first use in this function)
+                         XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR,
+                         ^
+../src/main.c:89:8: warning: unused variable 'j' [-Wunused-variable]
+    int j;
+        ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
+21:43:34 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:12:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c:17:1: warning: multi-line comment [-Wcomment]
+ // NOTA: los ficheros de cabecera estan en ...\SDK\Workspace\standalone_bsp_0\microblaze_0\include\
+ ^
+../src/main.c:38:9: error: conflicting types for 'switches'
+ Xuint32 switches;
+         ^
+../src/main.c:25:7: note: previous declaration of 'switches' was here
+ XGpio switches;   // Se define el puntero al dispositivo GPIO de los pulsadores
+       ^
+../src/main.c: In function 'main':
+../src/main.c:122:31: warning: passing argument 1 of 'XGpio_Initialize' from incompatible pointer type [-Wincompatible-pointer-types]
+     Status = XGpio_Initialize(&switches,XPAR_SWITCHES_GPIO_DEVICE_ID);
+                               ^
+In file included from ../src/main.c:14:0:
+../../UserApp_bsp/microblaze_0/include/xgpio.h:166:5: note: expected 'XGpio * {aka struct <anonymous> *}' but argument is of type 'Xuint32 * {aka long unsigned int *}'
+ int XGpio_Initialize(XGpio *InstancePtr, u16 DeviceId);
+     ^
+../src/main.c:150:43: error: 'XPAR_MICROBLAZE_0_AXI_INTC_DEVICE_ID' undeclared (first use in this function)
+        Status = XIntc_Initialize(&intctrl,XPAR_MICROBLAZE_0_AXI_INTC_DEVICE_ID);
+                                           ^
+../src/main.c:150:43: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:160:25: error: 'XPAR_MICROBLAZE_0_AXI_INTC_AXI_TIMER_0_INTERRUPT_INTR' undeclared (first use in this function)
+                         XPAR_MICROBLAZE_0_AXI_INTC_AXI_TIMER_0_INTERRUPT_INTR,
+                         ^
+../src/main.c:167:25: error: 'XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR' undeclared (first use in this function)
+                         XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR,
+                         ^
+../src/main.c:198:40: warning: passing argument 1 of 'XGpio_DiscreteRead' from incompatible pointer type [-Wincompatible-pointer-types]
+        conmutadores=XGpio_DiscreteRead(&switches,1);
+                                        ^
+In file included from ../src/main.c:14:0:
+../../UserApp_bsp/microblaze_0/include/xgpio.h:177:5: note: expected 'XGpio * {aka struct <anonymous> *}' but argument is of type 'Xuint32 * {aka long unsigned int *}'
+ u32 XGpio_DiscreteRead(XGpio *InstancePtr, unsigned Channel);
+     ^
+../src/main.c:90:8: warning: unused variable 'j' [-Wunused-variable]
+    int j;
+        ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
+21:43:43 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:12:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c:17:1: warning: multi-line comment [-Wcomment]
+ // NOTA: los ficheros de cabecera estan en ...\SDK\Workspace\standalone_bsp_0\microblaze_0\include\
+ ^
+../src/main.c: In function 'main':
+../src/main.c:150:43: error: 'XPAR_MICROBLAZE_0_AXI_INTC_DEVICE_ID' undeclared (first use in this function)
+        Status = XIntc_Initialize(&intctrl,XPAR_MICROBLAZE_0_AXI_INTC_DEVICE_ID);
+                                           ^
+../src/main.c:150:43: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:160:25: error: 'XPAR_MICROBLAZE_0_AXI_INTC_AXI_TIMER_0_INTERRUPT_INTR' undeclared (first use in this function)
+                         XPAR_MICROBLAZE_0_AXI_INTC_AXI_TIMER_0_INTERRUPT_INTR,
+                         ^
+../src/main.c:167:25: error: 'XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR' undeclared (first use in this function)
+                         XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR,
+                         ^
+../src/main.c:90:8: warning: unused variable 'j' [-Wunused-variable]
+    int j;
+        ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
+22:05:28 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:11:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c: In function 'main':
+../src/main.c:161:38: error: 'XPAR_MICROBLAZE_0_AXI_INTC_DEVICE_ID' undeclared (first use in this function)
+  Status = XIntc_Initialize(&intctrl, XPAR_MICROBLAZE_0_AXI_INTC_DEVICE_ID);
+                                      ^
+../src/main.c:161:38: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:173:4: error: 'XPAR_MICROBLAZE_0_AXI_INTC_AXI_TIMER_0_INTERRUPT_INTR' undeclared (first use in this function)
+    XPAR_MICROBLAZE_0_AXI_INTC_AXI_TIMER_0_INTERRUPT_INTR,
+    ^
+../src/main.c:181:4: error: 'XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR' undeclared (first use in this function)
+    XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR,
+    ^
+../src/main.c:96:6: warning: unused variable 'j' [-Wunused-variable]
+  int j;
+      ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
+10:12:35 **** Clean-only build of configuration Debug for project UserApp ****
+make clean 
+rm -rf ./src/main.o ./src/main.d UserApp.elf.size  UserApp.elf
+ 
+10:12:35 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:11:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c: In function 'main':
+../src/main.c:181:4: error: 'XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR' undeclared (first use in this function)
+    XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR,
+    ^
+../src/main.c:181:4: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:189:4: error: 'XPAR_MICROBLAZE_0_AXI_INTC_AXI_TIMER_0_INTERRUPT_INTR' undeclared (first use in this function)
+    XPAR_MICROBLAZE_0_AXI_INTC_AXI_TIMER_0_INTERRUPT_INTR); // para el timer
+    ^
+../src/main.c:96:6: warning: unused variable 'j' [-Wunused-variable]
+  int j;
+      ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
+10:13:26 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:11:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c: In function 'main':
+../src/main.c:189:4: error: 'XPAR_MICROBLAZE_0_AXI_INTC_AXI_TIMER_0_INTERRUPT_INTR' undeclared (first use in this function)
+    XPAR_MICROBLAZE_0_AXI_INTC_AXI_TIMER_0_INTERRUPT_INTR); // para el timer
+    ^
+../src/main.c:189:4: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:191:4: error: 'XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR' undeclared (first use in this function)
+    XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR); // para los pulsadores
+    ^
+../src/main.c:96:6: warning: unused variable 'j' [-Wunused-variable]
+  int j;
+      ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
+10:13:45 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:11:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c: In function 'main':
+../src/main.c:191:4: error: 'XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR' undeclared (first use in this function)
+    XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR); // para los pulsadores
+    ^
+../src/main.c:191:4: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:96:6: warning: unused variable 'j' [-Wunused-variable]
+  int j;
+      ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
+10:13:52 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:11:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c: In function 'main':
+../src/main.c:96:6: warning: unused variable 'j' [-Wunused-variable]
+  int j;
+      ^
+Finished building: ../src/main.c
+ 
+Building target: UserApp.elf
+Invoking: MicroBlaze gcc linker
+mb-gcc -Wl,-T -Wl,../src/lscript.ld -L../../UserApp_bsp/microblaze_0/lib -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -o "UserApp.elf" ./src/main.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+Finished building target: UserApp.elf
+ 
+Invoking: MicroBlaze Print Size
+mb-size UserApp.elf  |tee "UserApp.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+  18896	    420	   3380	  22696	   58a8	UserApp.elf
+Finished building: UserApp.elf.size
+ 
+10:16:17 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:11:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c: In function 'main':
+../src/main.c:173:4: error: 'XPAR_MICROBLAZE_0_AXI_INTC_AXI_TIMER_0_INTERRUPT_INTR' undeclared (first use in this function)
+    XPAR_MICROBLAZE_0_AXI_INTC_AXI_TIMER_0_INTERRUPT_INTR,
+    ^
+../src/main.c:173:4: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:181:4: error: 'XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR' undeclared (first use in this function)
+    XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR,
+    ^
+../src/main.c:96:6: warning: unused variable 'j' [-Wunused-variable]
+  int j;
+      ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
+10:16:21 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:11:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c: In function 'main':
+../src/main.c:181:4: error: 'XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR' undeclared (first use in this function)
+    XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR,
+    ^
+../src/main.c:181:4: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:189:4: error: 'XPAR_MICROBLAZE_0_AXI_INTC_AXI_TIMER_0_INTERRUPT_INTR' undeclared (first use in this function)
+    XPAR_MICROBLAZE_0_AXI_INTC_AXI_TIMER_0_INTERRUPT_INTR); // para el timer
+    ^
+../src/main.c:96:6: warning: unused variable 'j' [-Wunused-variable]
+  int j;
+      ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
+10:16:25 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:11:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c: In function 'main':
+../src/main.c:181:4: error: 'XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR' undeclared (first use in this function)
+    XPAR_MICROBLAZE_0_AXI_INTC_PUSH_BUTTONS_GPIO_IP2INTC_IRPT_INTR,
+    ^
+../src/main.c:181:4: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:96:6: warning: unused variable 'j' [-Wunused-variable]
+  int j;
+      ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
+10:16:35 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:11:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c: In function 'main':
+../src/main.c:96:6: warning: unused variable 'j' [-Wunused-variable]
+  int j;
+      ^
+Finished building: ../src/main.c
+ 
+Building target: UserApp.elf
+Invoking: MicroBlaze gcc linker
+mb-gcc -Wl,-T -Wl,../src/lscript.ld -L../../UserApp_bsp/microblaze_0/lib -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -o "UserApp.elf" ./src/main.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+Finished building target: UserApp.elf
+ 
+Invoking: MicroBlaze Print Size
+mb-size UserApp.elf  |tee "UserApp.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+  18896	    420	   3380	  22696	   58a8	UserApp.elf
+Finished building: UserApp.elf.size
+ 
+10:17:21 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:11:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c: In function 'main':
+../src/main.c:96:6: warning: unused variable 'j' [-Wunused-variable]
+  int j;
+      ^
+Finished building: ../src/main.c
+ 
+Building target: UserApp.elf
+Invoking: MicroBlaze gcc linker
+mb-gcc -Wl,-T -Wl,../src/lscript.ld -L../../UserApp_bsp/microblaze_0/lib -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -o "UserApp.elf" ./src/main.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+Finished building target: UserApp.elf
+ 
+Invoking: MicroBlaze Print Size
+mb-size UserApp.elf  |tee "UserApp.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+  18944	    420	   3380	  22744	   58d8	UserApp.elf
+Finished building: UserApp.elf.size
+ 
+10:17:22 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+make: No se hace nada para 'all'.
+10:17:36 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:11:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c: In function 'main':
+../src/main.c:96:6: warning: unused variable 'j' [-Wunused-variable]
+  int j;
+      ^
+Finished building: ../src/main.c
+ 
+Building target: UserApp.elf
+Invoking: MicroBlaze gcc linker
+mb-gcc -Wl,-T -Wl,../src/lscript.ld -L../../UserApp_bsp/microblaze_0/lib -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -o "UserApp.elf" ./src/main.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+Finished building target: UserApp.elf
+ 
+Invoking: MicroBlaze Print Size
+mb-size UserApp.elf  |tee "UserApp.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+  19060	    420	   3384	  22864	   5950	UserApp.elf
+Finished building: UserApp.elf.size
+ 
+10:17:56 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:11:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c: In function 'main':
+../src/main.c:96:6: warning: unused variable 'j' [-Wunused-variable]
+  int j;
+      ^
+Finished building: ../src/main.c
+ 
+Building target: UserApp.elf
+Invoking: MicroBlaze gcc linker
+mb-gcc -Wl,-T -Wl,../src/lscript.ld -L../../UserApp_bsp/microblaze_0/lib -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -o "UserApp.elf" ./src/main.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+Finished building target: UserApp.elf
+ 
+Invoking: MicroBlaze Print Size
+mb-size UserApp.elf  |tee "UserApp.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+  19084	    420	   3384	  22888	   5968	UserApp.elf
+Finished building: UserApp.elf.size
+ 

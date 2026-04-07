@@ -1,0 +1,32 @@
+10:17:56 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:11:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c: In function 'main':
+../src/main.c:96:6: warning: unused variable 'j' [-Wunused-variable]
+  int j;
+      ^
+Finished building: ../src/main.c
+ 
+Building target: UserApp.elf
+Invoking: MicroBlaze gcc linker
+mb-gcc -Wl,-T -Wl,../src/lscript.ld -L../../UserApp_bsp/microblaze_0/lib -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -o "UserApp.elf" ./src/main.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+Finished building target: UserApp.elf
+ 
+Invoking: MicroBlaze Print Size
+mb-size UserApp.elf  |tee "UserApp.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+  19084	    420	   3384	  22888	   5968	UserApp.elf
+Finished building: UserApp.elf.size
+ 
+
+10:17:57 Build Finished (took 220ms)
+

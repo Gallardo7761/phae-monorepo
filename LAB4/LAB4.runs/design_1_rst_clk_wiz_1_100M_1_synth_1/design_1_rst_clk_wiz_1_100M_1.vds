@@ -1,0 +1,63 @@
+#-----------------------------------------------------------
+# Vivado v2016.4 (64-bit)
+# SW Build 1756540 on Mon Jan 23 19:11:19 MST 2017
+# IP Build 1755317 on Mon Jan 23 20:30:07 MST 2017
+# Start of session at: Tue Apr  7 21:37:11 2026
+# Process ID: 10139
+# Current directory: /home/jomaa/git/phae-monorepo/LAB4/LAB4.runs/design_1_rst_clk_wiz_1_100M_1_synth_1
+# Command line: vivado -log design_1_rst_clk_wiz_1_100M_1.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_rst_clk_wiz_1_100M_1.tcl
+# Log file: /home/jomaa/git/phae-monorepo/LAB4/LAB4.runs/design_1_rst_clk_wiz_1_100M_1_synth_1/design_1_rst_clk_wiz_1_100M_1.vds
+# Journal file: /home/jomaa/git/phae-monorepo/LAB4/LAB4.runs/design_1_rst_clk_wiz_1_100M_1_synth_1/vivado.jou
+#-----------------------------------------------------------
+source design_1_rst_clk_wiz_1_100M_1.tcl -notrace
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1019.605 ; gain = 116.512 ; free physical = 19150 ; free virtual = 39852
+INFO: [Synth 8-638] synthesizing module 'design_1_rst_clk_wiz_1_100M_1' [/home/jomaa/git/phae-monorepo/LAB4/LAB4.srcs/sources_1/bd/design_1/ip/design_1_rst_clk_wiz_1_100M_1/synth/design_1_rst_clk_wiz_1_100M_1.vhd:71]
+INFO: [Synth 8-638] synthesizing module 'proc_sys_reset' [/home/jomaa/git/phae-monorepo/LAB4/LAB4.srcs/sources_1/bd/design_1/ipshared/04b4/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1323]
+INFO: [Synth 8-638] synthesizing module 'lpf' [/home/jomaa/git/phae-monorepo/LAB4/LAB4.srcs/sources_1/bd/design_1/ipshared/04b4/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:816]
+INFO: [Synth 8-638] synthesizing module 'SRL16' [/opt/AMD/Vivado/2016.4/scripts/rt/data/unisim_comp.v:43312]
+INFO: [Synth 8-256] done synthesizing module 'SRL16' (1#1) [/opt/AMD/Vivado/2016.4/scripts/rt/data/unisim_comp.v:43312]
+INFO: [Synth 8-638] synthesizing module 'cdc_sync' [/home/jomaa/git/phae-monorepo/LAB4/LAB4.srcs/sources_1/bd/design_1/ipshared/52cb/hdl/lib_cdc_v1_0_rfs.vhd:106]
+INFO: [Synth 8-256] done synthesizing module 'cdc_sync' (2#1) [/home/jomaa/git/phae-monorepo/LAB4/LAB4.srcs/sources_1/bd/design_1/ipshared/52cb/hdl/lib_cdc_v1_0_rfs.vhd:106]
+INFO: [Synth 8-256] done synthesizing module 'lpf' (3#1) [/home/jomaa/git/phae-monorepo/LAB4/LAB4.srcs/sources_1/bd/design_1/ipshared/04b4/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:816]
+INFO: [Synth 8-638] synthesizing module 'sequence_psr' [/home/jomaa/git/phae-monorepo/LAB4/LAB4.srcs/sources_1/bd/design_1/ipshared/04b4/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:301]
+INFO: [Synth 8-638] synthesizing module 'upcnt_n' [/home/jomaa/git/phae-monorepo/LAB4/LAB4.srcs/sources_1/bd/design_1/ipshared/04b4/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:125]
+INFO: [Synth 8-256] done synthesizing module 'upcnt_n' (4#1) [/home/jomaa/git/phae-monorepo/LAB4/LAB4.srcs/sources_1/bd/design_1/ipshared/04b4/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:125]
+INFO: [Synth 8-256] done synthesizing module 'sequence_psr' (5#1) [/home/jomaa/git/phae-monorepo/LAB4/LAB4.srcs/sources_1/bd/design_1/ipshared/04b4/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:301]
+INFO: [Synth 8-256] done synthesizing module 'proc_sys_reset' (6#1) [/home/jomaa/git/phae-monorepo/LAB4/LAB4.srcs/sources_1/bd/design_1/ipshared/04b4/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1323]
+INFO: [Synth 8-256] done synthesizing module 'design_1_rst_clk_wiz_1_100M_1' (7#1) [/home/jomaa/git/phae-monorepo/LAB4/LAB4.srcs/sources_1/bd/design_1/ip/design_1_rst_clk_wiz_1_100M_1/synth/design_1_rst_clk_wiz_1_100M_1.vhd:71]
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1061.074 ; gain = 157.980 ; free physical = 19080 ; free virtual = 39789
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1061.074 ; gain = 157.980 ; free physical = 19071 ; free virtual = 39780
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 1382.215 ; gain = 0.000 ; free physical = 19567 ; free virtual = 40280
+Finished Constraint Validation : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 1382.215 ; gain = 479.121 ; free physical = 20002 ; free virtual = 40717
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 1382.215 ; gain = 479.121 ; free physical = 20002 ; free virtual = 40717
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 1382.215 ; gain = 479.121 ; free physical = 20002 ; free virtual = 40717
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1382.215 ; gain = 479.121 ; free physical = 20001 ; free virtual = 40716
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1382.215 ; gain = 479.121 ; free physical = 19982 ; free virtual = 40696
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 1382.215 ; gain = 479.121 ; free physical = 19774 ; free virtual = 40496
+Finished Timing Optimization : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 1382.215 ; gain = 479.121 ; free physical = 19774 ; free virtual = 40496
+Finished Technology Mapping : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 1382.215 ; gain = 479.121 ; free physical = 19758 ; free virtual = 40480
+Finished IO Insertion : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1382.215 ; gain = 479.121 ; free physical = 19758 ; free virtual = 40480
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1382.215 ; gain = 479.121 ; free physical = 19758 ; free virtual = 40480
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1382.215 ; gain = 479.121 ; free physical = 19758 ; free virtual = 40480
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1382.215 ; gain = 479.121 ; free physical = 19758 ; free virtual = 40480
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1382.215 ; gain = 479.121 ; free physical = 19758 ; free virtual = 40480
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1382.215 ; gain = 479.121 ; free physical = 19758 ; free virtual = 40480
+
+Report Cell Usage: 
++------+------+------+
+|      |Cell  |Count |
++------+------+------+
+|1     |LUT1  |     5|
+|2     |LUT2  |     9|
+|3     |LUT3  |     1|
+|4     |LUT4  |     6|
+|5     |LUT5  |     3|
+|6     |LUT6  |     1|
+|7     |SRL16 |     1|
+|8     |FDR   |     8|
+|9     |FDRE  |    28|
+|10    |FDSE  |     4|
++------+------+------+
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1382.215 ; gain = 479.121 ; free physical = 19758 ; free virtual = 40480
+synth_design: Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 1382.215 ; gain = 411.633 ; free physical = 19738 ; free virtual = 40460

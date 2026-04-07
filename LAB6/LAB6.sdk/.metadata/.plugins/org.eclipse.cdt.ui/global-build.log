@@ -1,0 +1,155 @@
+11:10:15 **** Build of project UserApp_bsp ****
+make -k all 
+Running Make include in microblaze_0/libsrc/axi_adder_multiplier_v1_0/src
+make -C microblaze_0/libsrc/axi_adder_multiplier_v1_0/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/bram_v4_1/src
+make -C microblaze_0/libsrc/bram_v4_1/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/cpu_v2_5/src
+make -C microblaze_0/libsrc/cpu_v2_5/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/gpio_v4_3/src
+make -C microblaze_0/libsrc/gpio_v4_3/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/standalone_v6_1/src
+make -C microblaze_0/libsrc/standalone_v6_1/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make include in microblaze_0/libsrc/uartlite_v3_2/src
+make -C microblaze_0/libsrc/uartlite_v3_2/src -s include  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Running Make libs in microblaze_0/libsrc/axi_adder_multiplier_v1_0/src
+make -C microblaze_0/libsrc/axi_adder_multiplier_v1_0/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling axi_adder_multiplier...
+mb-ar: creating ../../../lib/libxil.a
+Running Make libs in microblaze_0/libsrc/bram_v4_1/src
+make -C microblaze_0/libsrc/bram_v4_1/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling bram
+Running Make libs in microblaze_0/libsrc/cpu_v2_5/src
+make -C microblaze_0/libsrc/cpu_v2_5/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling cpu
+Running Make libs in microblaze_0/libsrc/gpio_v4_3/src
+make -C microblaze_0/libsrc/gpio_v4_3/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling gpio
+Running Make libs in microblaze_0/libsrc/standalone_v6_1/src
+make -C microblaze_0/libsrc/standalone_v6_1/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling standalone
+Running Make libs in microblaze_0/libsrc/uartlite_v3_2/src
+make -C microblaze_0/libsrc/uartlite_v3_2/src -s libs  "SHELL=/bin/sh" "COMPILER=mb-gcc" "ARCHIVER=mb-ar" "COMPILER_FLAGS= -O2 -c -mcpu=v10.0 -mlittle-endian -mxl-soft-mul" "EXTRA_COMPILER_FLAGS=-g"
+Compiling uartlite
+Finished building libraries
+
+**** Build of configuration Debug for project UserApp ****
+
+Nothing to build for project UserApp
+11:10:24 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+Finished building: ../src/main.c
+ 
+Building target: UserApp.elf
+Invoking: MicroBlaze gcc linker
+mb-gcc -Wl,-T -Wl,../src/lscript.ld -L../../UserApp_bsp/microblaze_0/lib -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -o "UserApp.elf" ./src/main.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+/opt/AMD/SDK/2016.4/gnu/microblaze/lin/bin/../lib/gcc/microblaze-xilinx-elf/5.2.0/../../../../microblaze-xilinx-elf/lib/le/crtinit.o: In function `_crtinit':
+(.text+0x78): undefined reference to `main'
+collect2: error: ld returned 1 exit status
+make: *** [makefile:38: UserApp.elf] Error 1
+11:10:33 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:13:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c:16:37: warning: extra tokens at end of #include directive
+ #include "axi_adder_multiplier.h"   / Contiene los drivers del modulo IP sumador
+                                     ^
+../src/main.c:17:1: warning: multi-line comment [-Wcomment]
+ // NOTA: los ficheros de cabecera estan en ...\LAB5\LAB5.sdk\standalone_bsp_0\microblaze_0\include\
+ ^
+../src/main.c: In function 'main':
+../src/main.c:78:4: warning: implicit declaration of function 'AXI_SUMADOR_mWriteReg' [-Wimplicit-function-declaration]
+    AXI_SUMADOR_mWriteReg(XPAR_AXI_SUMADOR_0_S00_AXI_BASEADDR,AXI_SUMADOR_S00_AXI_SLV_REG1_OFFSET,A);
+    ^
+../src/main.c:78:26: error: 'XPAR_AXI_SUMADOR_0_S00_AXI_BASEADDR' undeclared (first use in this function)
+    AXI_SUMADOR_mWriteReg(XPAR_AXI_SUMADOR_0_S00_AXI_BASEADDR,AXI_SUMADOR_S00_AXI_SLV_REG1_OFFSET,A);
+                          ^
+../src/main.c:78:26: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:78:62: error: 'AXI_SUMADOR_S00_AXI_SLV_REG1_OFFSET' undeclared (first use in this function)
+    AXI_SUMADOR_mWriteReg(XPAR_AXI_SUMADOR_0_S00_AXI_BASEADDR,AXI_SUMADOR_S00_AXI_SLV_REG1_OFFSET,A);
+                                                              ^
+../src/main.c:79:62: error: 'AXI_SUMADOR_S00_AXI_SLV_REG2_OFFSET' undeclared (first use in this function)
+    AXI_SUMADOR_mWriteReg(XPAR_AXI_SUMADOR_0_S00_AXI_BASEADDR,AXI_SUMADOR_S00_AXI_SLV_REG2_OFFSET,B);
+                                                              ^
+../src/main.c:80:6: warning: implicit declaration of function 'AXI_SUMADOR_mReadReg' [-Wimplicit-function-declaration]
+    S=AXI_SUMADOR_mReadReg(XPAR_AXI_SUMADOR_0_S00_AXI_BASEADDR,AXI_SUMADOR_S00_AXI_SLV_REG0_OFFSET);
+      ^
+../src/main.c:80:63: error: 'AXI_SUMADOR_S00_AXI_SLV_REG0_OFFSET' undeclared (first use in this function)
+    S=AXI_SUMADOR_mReadReg(XPAR_AXI_SUMADOR_0_S00_AXI_BASEADDR,AXI_SUMADOR_S00_AXI_SLV_REG0_OFFSET);
+                                                               ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
+11:10:39 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:13:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c:17:1: warning: multi-line comment [-Wcomment]
+ // NOTA: los ficheros de cabecera estan en ...\LAB5\LAB5.sdk\standalone_bsp_0\microblaze_0\include\
+ ^
+../src/main.c: In function 'main':
+../src/main.c:78:4: warning: implicit declaration of function 'AXI_SUMADOR_mWriteReg' [-Wimplicit-function-declaration]
+    AXI_SUMADOR_mWriteReg(XPAR_AXI_SUMADOR_0_S00_AXI_BASEADDR,AXI_SUMADOR_S00_AXI_SLV_REG1_OFFSET,A);
+    ^
+../src/main.c:78:26: error: 'XPAR_AXI_SUMADOR_0_S00_AXI_BASEADDR' undeclared (first use in this function)
+    AXI_SUMADOR_mWriteReg(XPAR_AXI_SUMADOR_0_S00_AXI_BASEADDR,AXI_SUMADOR_S00_AXI_SLV_REG1_OFFSET,A);
+                          ^
+../src/main.c:78:26: note: each undeclared identifier is reported only once for each function it appears in
+../src/main.c:78:62: error: 'AXI_SUMADOR_S00_AXI_SLV_REG1_OFFSET' undeclared (first use in this function)
+    AXI_SUMADOR_mWriteReg(XPAR_AXI_SUMADOR_0_S00_AXI_BASEADDR,AXI_SUMADOR_S00_AXI_SLV_REG1_OFFSET,A);
+                                                              ^
+../src/main.c:79:62: error: 'AXI_SUMADOR_S00_AXI_SLV_REG2_OFFSET' undeclared (first use in this function)
+    AXI_SUMADOR_mWriteReg(XPAR_AXI_SUMADOR_0_S00_AXI_BASEADDR,AXI_SUMADOR_S00_AXI_SLV_REG2_OFFSET,B);
+                                                              ^
+../src/main.c:80:6: warning: implicit declaration of function 'AXI_SUMADOR_mReadReg' [-Wimplicit-function-declaration]
+    S=AXI_SUMADOR_mReadReg(XPAR_AXI_SUMADOR_0_S00_AXI_BASEADDR,AXI_SUMADOR_S00_AXI_SLV_REG0_OFFSET);
+      ^
+../src/main.c:80:63: error: 'AXI_SUMADOR_S00_AXI_SLV_REG0_OFFSET' undeclared (first use in this function)
+    S=AXI_SUMADOR_mReadReg(XPAR_AXI_SUMADOR_0_S00_AXI_BASEADDR,AXI_SUMADOR_S00_AXI_SLV_REG0_OFFSET);
+                                                               ^
+make: *** [src/subdir.mk:23: src/main.o] Error 1
+11:12:44 **** Auto Build of configuration Debug for project UserApp ****
+make all 
+Building file: ../src/main.c
+Invoking: MicroBlaze gcc compiler
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -I../../UserApp_bsp/microblaze_0/include -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:13:0:
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:115:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+ #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+  ^
+../../UserApp_bsp/microblaze_0/include/xbasic_types.h:116:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+ #warning  Please refer the Standalone BSP UG647 for further details
+  ^
+../src/main.c:17:1: warning: multi-line comment [-Wcomment]
+ // NOTA: los ficheros de cabecera estan en ...\LAB5\LAB5.sdk\standalone_bsp_0\microblaze_0\include\
+ ^
+Finished building: ../src/main.c
+ 
+Building target: UserApp.elf
+Invoking: MicroBlaze gcc linker
+mb-gcc -Wl,-T -Wl,../src/lscript.ld -L../../UserApp_bsp/microblaze_0/lib -mlittle-endian -mcpu=v10.0 -mxl-soft-mul -Wl,--no-relax -o "UserApp.elf" ./src/main.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+Finished building target: UserApp.elf
+ 
+Invoking: MicroBlaze Print Size
+mb-size UserApp.elf  |tee "UserApp.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+   7372	    328	   3156	  10856	   2a68	UserApp.elf
+Finished building: UserApp.elf.size
+ 
